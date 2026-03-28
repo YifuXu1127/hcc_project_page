@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LaMP: Learning Vision-Language-Action Policy with 3D Scene Flow as Latent Motion Prior</title>
+    <title>LIDEA: Human-to-Robot Imitation Learning via Implicit Feature Distillation and Explicit Geometry Alignment</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,31 +12,23 @@
     <!-- Header Section -->
     <header class="header">
         <div class="container">
-            <h1 class="title">LaMP: Learning Vision-Language-Action Policy with 3D Scene Flow as Latent Motion Prior</h1>
+            <h1 class="title">LIDEA: Human-to-Robot Imitation Learning via Implicit Feature Distillation and Explicit Geometry Alignment</h1>
 
             <!-- Authors -->
             <div class="authors">
-                <span class="author">Xinkai Wang<sup>1,5</sup></span>,
-                <span class="author">Chenyi Wang<sup>3,5</sup></span>,
-                <span class="author">Yifu Xu<sup>2,5</sup></span>,
-                <span class="author">Mingzhe Ye<sup>2</sup></span>,
-                <span class="author">Fucheng Zhang<sup>4,5</sup></span>,
-                <br>
-                <span class="author">Jialin Tian<sup>2,5</sup></span>,
-                <span class="author">Xinyu Zhan<sup>2,5</sup></span>,
-                <span class="author">Lifeng Zhu<sup>1</sup></span>,
-                <span class="author">Cewu Lu<sup>2,5&dagger;</sup></span>,
-                <span class="author">Lixin Yang<sup>2,5&dagger;</sup></span>
+                <span class="author">Yifu Xu<sup>1*</sup></span>,
+                <span class="author">Bokai Lin<sup>2*</sup></span>,
+                <span class="author">Xinyu Zhan<sup>1</sup></span>,
+                <span class="author">Hongjie Fang<sup>1</sup></span>,
+                <span class="author">Yong-Lu Li<sup>1,2</sup></span>,
+                <span class="author">Cewu Lu<sup>1,2</sup></span>,
+                <span class="author">Lixin Yang<sup>1,2&dagger;</sup></span>
             </div>
 
             <!-- Affiliations -->
             <div class="affiliations">
-                <span class="affiliation"><sup>1</sup>Southeast University</span>
-                <span class="affiliation"><sup>2</sup>Shanghai Jiao Tong University</span>
-                <span class="affiliation"><sup>3</sup>Zhejiang University</span>
-                <br>
-                <span class="affiliation"><sup>4</sup>Beihang University</span>
-                <span class="affiliation"><sup>5</sup>Shanghai Innovation Institute</span>
+                <span class="affiliation"><sup>1</sup>Shanghai Jiao Tong University</span>
+                <span class="affiliation"><sup>2</sup>Shanghai Innovation Institute</span>
             </div>
             <p class="author-note"><sup>&dagger;</sup>Co-advising</p>
 
@@ -60,7 +52,7 @@
         <div class="container">
             <img src="images/teaser.png" alt="Teaser Figure" class="teaser-img">
             <p class="caption">
-                <b>LaMP achieves best performance by embedding 3D scene flow as a latent motion prior.</b> Unlike 2D-centric VLAs that struggle with spatial reasoning, LaMP's dual-expert architecture achieves <b>98.3%</b> on LIBERO, <b>+9.7%</b> improvement on OOD perturbations, and <b>79.2%</b> on SimplerEnv-WidowX—bridging the sim-to-real gap through explicit geometric foresight.
+                Overview of <b>LIDEA</b>. <b>LIDEA</b> bridges the embodiment gap between human hands and robot arms from two complementary aspects: <b>(Top)</b> implicit 2D feature distillation utilizes a transitive feature bridge to align human and robot representations; <b>(Bottom)</b> explicit 3D geometry alignment filters embodiment-specific geometries and fills a virtual gripper to construct a geometry-aligned point cloud.
             </p>
         </div>
     </section>
@@ -70,13 +62,13 @@
         <div class="container">
             <h2>Abstract</h2>
             <p>
-                LaMP is a dual-expert vision-language-action framework that embeds dense 3D scene flow as a latent motion prior for robotic manipulation. Existing VLA models directly generate actions from 2D semantic features, implicitly requiring the policy to learn complex 3D physical interactions—a strategy that struggles under unfamiliar spatial dynamics.
+                Scaling up robot learning is hindered by the scarcity of robotic demonstrations, whereas human videos offer a vast, untapped source of interaction data. However, bridging the embodiment gap between human hands and robot arms remains a critical challenge. Existing cross-embodiment transfer strategies typically rely on visual editing, but they often introduce visual artifacts due to intrinsic discrepancies in visual appearance and 3D geometry.
             </p>
             <p>
-                LaMP instead factorizes the problem through two complementary experts: a <b>Motion Expert</b> that generates one-step partially denoised 3D scene flow via conditional flow matching, and an <b>Action Expert</b> whose predictions are aligned with the motion representation through gated cross-attention. Crucially, the Motion Expert's hidden state conditions the Action Expert without requiring full multi-step reconstruction, providing rich geometric guidance at negligible additional cost.
+                To address these limitations, we introduce <b>LIDEA</b> (Implicit Distillation and Explicit Geometric Alignment), a novel framework that enables direct policy learning from human videos. In the 2D visual domain, <b>LIDEA</b> employs a dual-stage transitive distillation pipeline that aligns human and robot representations in a shared latent space. In the 3D geometric domain, we propose an embodiment-agnostic alignment strategy that explicitly decouples embodiment from interaction geometry, ensuring consistent 3D-aware perception. 
             </p>
             <p>
-                Evaluated on LIBERO, LIBERO-Plus, SimplerEnv-WidowX, and real-world experiments, LaMP achieves the highest average success rate under the same training budget, and on LIBERO-Plus OOD perturbations, <b>outperforms the strongest baseline by an average margin of 9.7%</b>.
+                Extensive experiments empirically validate <b>LIDEA</b> through two complementary protocols evaluating data efficiency and cross-embodiment robustness. Results show that human data substitutes up to 80% of costly robot demonstrations, and the framework successfully transfers unseen patterns from human videos for out-of-distribution generalization. Our code and dataset will be made public.
             </p>
         </div>
     </section>
@@ -90,9 +82,16 @@
             <div class="method-figure">
                 <img src="images/pipeline.png" alt="Pipeline Architecture" class="method-img">
                 <p class="caption">
-                    <b>Overview of the LaMP architecture.</b> LaMP consists of two complementary experts: a Motion Expert that generates 3D scene flow predictions using a CogVideoX-style 3D Transformer, and an Action Expert that receives motion-guided VLM features through gated cross-attention to generate continuous action sequences.
+                    The <b>LIDEA</b> Framework.
+                    <b>(Left)</b> Stage ① establishes semantic equivalence by distilling features from human observations to pseudo-robot counterparts.
+                    Stage ② then trains the real-robot encoder to match the pseudo-robot representations, achieving a shared latent space where
+                    <i>E</i><sub>H</sub> ≈ <i>E</i><sub>P</sub> ≈ <i>E</i><sub>R</sub>.
+                    <b>(Right)</b> To construct a canonical 3D observation space, embodiment-specific geometries are filtered from the unprojected point clouds.
+                    A virtual gripper is then filled into the scene, yielding hybrid 3D observations.
+                    <b>(Center)</b> The 3D visuomotor policy fuses these aligned dense 2D features and sparse 3D tokens to predict continuous actions.
                 </p>
             </div>
+            <template id="disabled-after-method-figure">
 
             <!-- Key Components -->
             <div class="components">
@@ -691,5 +690,6 @@
     </footer>
 
     <script src="js/main.js"></script>
+    </template>
 </body>
 </html>
